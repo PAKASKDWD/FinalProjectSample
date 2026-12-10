@@ -1,0 +1,23 @@
+
+services:
+  spring-finalprojectsample:
+    image: tjdudgkr0959/spring-finalprojectsample:latest
+    container_name: spring-finalprojectsample
+    expose:
+      - "9084"
+    environment:
+      GEMINI_API_KEY: "${GEMINI_API_KEY:?시스템 환경변수 GEMINI_API_KEY를 설정하세요.}"
+    volumes:
+      - ./file_productimages:/app/file_productimages
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - spring-finalprojectsample
+    restart: unless-stopped

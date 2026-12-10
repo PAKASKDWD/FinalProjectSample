@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+
+<style type="text/css">
+	
+	div#container {
+	   width: 80%;
+	   margin: 3% auto;
+	}
+	
+	table, th, td {
+		border: solid 1px gray;
+		border-collapse: collapse;
+	}
+</style>
+
+</head>
+<body>
+
+   <div id="container">
+<!--/* <h2>곡명리스트</h2> */-->
+<!--/* <h2 style="color: red">곡명리스트(git Action)</h2> */-->
+<!--/* <h2 style="color: green;">곡명리스트(git Action + Docker 사용)</h2>  */-->
+<!--/* <h2 style="color: orange;">곡명리스트(git Action + Docker Hub + docker compose 사용)</h2> */--> 
+<!--/* <h2 style="color: red;">곡명리스트(Webhooks + Jenkins 사용)</h2> */-->
+<!--/* <h2 style="color: blue;">곡명리스트(Webhooks + Jenkins docker run 사용)</h2> */--> 
+       <h2 style="color: #99004d;">곡명리스트(Webhooks + Jenkins docker compose 또 사용)</h2> 
+<!--/* <h2 style="color: orange;">곡명리스트(Jenkins docker compose nginx 로드밸런싱(LB) 사용)</h2>  */-->
+<!--/* <h2 style="color: magenta;">곡명리스트(쿠버네티스 kubernetes 사용)</h2>  */-->
+
+       <button type="button" style="margin-bottom: 1.5%;" onclick="history.back();">뒤로가기</button>
+	
+	   <div>
+	      <table>
+	         <tr>
+	            <th width="6%">번호</th>
+	            <th width="14%">포스터</th>
+	            <th width="40%">곡명</th>
+	            <th width="40%">가수</th>
+	         </tr>
+	         <tr th:each="GenieMusicDTO, status : ${musicList}">
+				<td th:text="${status.count}" align="center"></td>
+				<td align="center">
+				   <img th:src="${GenieMusicDTO.poster}" />
+				</td>
+				<td th:text="${GenieMusicDTO.title}"></td>
+				<td th:text="${GenieMusicDTO.singer}"></td>
+			</tr>
+	         
+	      </table>
+	   </div>
+   </div>
+</body>
+</html>

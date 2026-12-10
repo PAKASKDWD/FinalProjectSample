@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko" 
+      xmlns:th="http://www.thymeleaf.org"> 
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제품등록</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style type="text/css">
+</style>
+
+
+<script type="text/javascript" th:src="@{/js/jquery-4.0.0.js}"></script>
+
+<!--/* 
+      자바스크립트 인라인 
+      th:inline="javascript" 은 스크립트 태그 내에서 Thymeleaf 문법([[...]])을 해석할 수 있게 해주는 설정이다.
+      JavaScript 안에서 Thymeleaf 값을 넣을 때는 th:inline="javascript" 와 /*[[뭐뭐뭐]]*/ 구문을 사용해야 한다. 
+*/-->
+<script th:inline="javascript">
+ /*<![CDATA[*/
+  
+  $(function(){
+
+	  // ===== 제품등록하기 ===== // 
+	  $('input[id="btnRegister"]').on('click', function(){
+		  
+		  // 파일이 첨부된 것이므로 FormData 객체를 사용하여 보내야 한다.
+		  const formData = new FormData($("form[name='prodInputFrm']").get(0)); 
+	      // $("form[name='prodInputFrm']").get(0) 폼 에 작성된 모든 데이터 보내기
+	      
+		  $.ajax({
+	          url:/*[[@{/product/register}]]*/ "",
+	          method:"post",
+	          data:formData,
+	          processData:false,  // 파일 전송시 설정 
+	          contentType:false,  // 파일 전송시 설정
+	          dataType:"json",
+	         
+	          success:function(json){
+	          	  console.log("~~~ 확인용 : " + JSON.stringify(json));
+	              // ~~~ 확인용 : {"result":1}
+	                  
+	          	  if(json.result == 1) {
+	          	      const contextpath = /*[[@{/}]]*/ ""; 
+	          	      //  /FinalProjectSample/
+	          		  location.href = contextpath+"product/list"; 
+	              }
+	                  
+	          },
+	          error: function(request, status, error){
+				    alert("code: "+request.status+"\n"+"message: "+request.responseText+"\n"+"error: "+error);
+			  }
+	              
+	      });
+	   	
+	  });	  
+	  
+  });	 
+	 
+ /*]]>*/	
+</script>
+
+<body>
+  <div class="container">
+    <p class="h2 text-center my-5">제품등록</p>
+    
+    <p>
+      <button type="button"  class="btn btn-secondary mb-1" onclick="history.back();">뒤로가기</button>
+      <button  type="button" class="btn btn-success mb-1 ms-3" th:onclick="|location.href='@{/product/list}'|">등록한 제품보기</button>
+    </p>
+    
+    <!--/*  !!!!! ==== 중요 ==== !!!!!  */-->
+	<!-- 폼에서 파일을 업로드 하려면 반드시 method 는 POST 이어야 하고 
+	     enctype="multipart/form-data" 으로 지정해주어야 한다.!! -->
+	<form name="prodInputFrm" enctype="multipart/form-data"> 
+	   <table class="table table-bordered" style="width: 80%;">
+		  <tbody>
+			<tr>
+				<td width="25%" class="table-success border border-light">제품명</td>
+				<td width="75%" align="left" style="border-bottom: hidden;">
+					<input type="text" style="width: 300px;" name="prodname" />
+				</td>
+			</tr>
+			
+			<tr>
+				<td width="25%" class="table-success border border-light">제품이미지</td>
+				<td width="75%" align="left" style="border-top: hidden; border-bottom: hidden;">
+					<input type="file" name="attachfile" accept='image/*' />
+				</td>
+			</tr>
+			
+			<tr>
+				<td width="25%" class="table-success border border-light">제품설명</td>
+				<td width="75%" align="left" style="border-top: hidden;">
+					<textarea name="description" rows="5" cols="60"></textarea>
+				</td>
+			</tr>
+				
+			<tr style="height: 70px;">
+				<td colspan="2" align="center" style="border-left: hidden; border-bottom: hidden; border-right: hidden; padding: 50px 0;">
+				    <input type="button" value="제품등록" id="btnRegister" style="width: 120px;" class="btn btn-info btn-lg me-5" /> 
+				    <input type="reset" value="취소"  style="width: 120px;" class="btn btn-danger btn-lg" />	
+				</td>
+			</tr>
+		  </tbody>
+	   </table>
+	</form>
+	
+  </div>
+</body>
+</html> 

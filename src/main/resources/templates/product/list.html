@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko" 
+      xmlns:th="http://www.thymeleaf.org"> 
+
+<head>
+<meta charset="UTF-8">
+<title>제품목록</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style type="text/css">
+	label.prodInfo {
+	 /*	border: solid 1px gray; */
+		display: inline-block;
+		width: 65px;
+		margin-left: 5px; 
+	}
+</style>
+
+<!--/* 
+      자바스크립트 인라인 
+      th:inline="javascript" 은 스크립트 태그 내에서 Thymeleaf 문법([[...]])을 해석할 수 있게 해주는 설정이다.
+      JavaScript 안에서 Thymeleaf 값을 넣을 때는 th:inline="javascript" 와 /*[[뭐뭐뭐]]*/ 구문을 사용해야 한다. 
+*/-->
+<script th:inline="javascript">
+ /*<![CDATA[*/
+ /*]]>*/	
+</script>
+
+<body>
+  <div class="container">
+    <p class="h2 text-center text-info my-5">제품목록</p>
+    
+    <p>
+      <button  type="button" class="btn btn-success mb-1 ms-3" th:onclick="|location.href='@{/}'|">시작페이지로 가기</button>
+    </p>
+    
+    <div class='row'>
+       <div th:each="productDto : ${productDtoList}" class='col-md-6 col-lg-3 card m-3'>
+           <img th:src='@{/productimages/{filename}(filename=${productDto.filename})}' class='card-img-top' style='width: 100%' />    
+           <!--/* /productimages 은 com.spring.app.config.WebPathConfig 을 볼것!! URL 경로와 외부경로를 매핑시켜주는 설정 클래스 생성하기 */-->
+           <div class='card-body' style='padding: 0; font-size: 11pt;'>
+               <ul class='list-unstyled mt-3 p-3' style="padding: 0;">
+                   <li><label class='prodInfo'>제품번호</label>[[${productDto.prodno}]]</li>
+                   <li><label class='prodInfo'>제품명</label>[[${productDto.prodname}]]</li>
+                   <li th:text="${productDto.description}" class="border border-info"></li>
+               </ul>
+           </div>
+       </div>
+    </div>
+    
+  </div>
+</body>
+</html> 

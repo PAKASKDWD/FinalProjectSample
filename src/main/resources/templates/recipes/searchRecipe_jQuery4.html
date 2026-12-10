@@ -138,13 +138,18 @@ body {
 </main>
 
 <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
-<script type="text/javascript">
 
+<script th:inline="javascript">
+ /*<![CDATA[*/
+
+	const ctxPath = /*[[@{/}]]*/ "";
+    //  /FinalProjectSample/
+	 
     // 레시피 검색 URL 및 레시피 ID(recipe 테이블의 rcp_seq 컬럼의 값임)를 전달받아 상세 조회 요청 URL
     const API = {
-        search: '/jenkins/recipes/search', // 레시피 검색 URL
+        search: ctxPath + 'recipes/search', // 레시피 검색 URL
         detail: function (id) {
-            return '/jenkins/recipes/' + encodeURIComponent(id);
+            return ctxPath + 'recipes/' + encodeURIComponent(id);
         } // 레시피 ID(recipe 테이블의 rcp_seq 컬럼의 값임)를 전달받아 상세 조회 요청 URL
     };
 
@@ -271,7 +276,7 @@ body {
         $count.text('');
 
         $.ajax({
-            url: API.search,  // '/jenkins/recipes/search' 임.
+            url: API.search,  // '/FinalProjectSample/recipes/search' 임.
             type: 'POST',
             contentType: 'application/json; charset=UTF-8',
             data: JSON.stringify(requestData),
@@ -460,7 +465,7 @@ body {
 
         try {
             const data = await requestJson(API.detail(id));
-            // API.detail(id) 은 return '/jenkins/recipes/' + encodeURIComponent(id); 이다. 
+            // API.detail(id) 은 return '/FinalProjectSample/recipes/' + encodeURIComponent(id); 이다. 
             // id 는 490, 512, 619 와 같은 값이 들어오는 데, 이것은 recipe 테이블에 있는 rcp_seq 컬럼의 값임. 
             // 예를 들면 API.detail(490) 은 '/recipes/490'; 이다.
          // const data = await requestJson('/recipes/490'); 이 되어진다. 
@@ -618,7 +623,10 @@ body {
         // 이미지 로딩에 실패한 경우 해당 이미지를 화면에서 숨기는 함수 호출
         hideBrokenImages($body);
     }
+    
+ /*]]>*/   
 </script>
+
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>

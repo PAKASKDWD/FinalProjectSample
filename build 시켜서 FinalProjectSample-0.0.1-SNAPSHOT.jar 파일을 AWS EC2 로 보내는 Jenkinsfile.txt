@@ -5,7 +5,7 @@ pipeline {
 
     // 전역변수 => ${SERVER_IP}
     environment {
-        SERVER_IP   = "15.164.164.100"
+        SERVER_IP   = "43.203.199.96"
         SERVER_USER = "ubuntu"
         APP_DIR     = "~/app"
         JAR_NAME    = "FinalProjectSample-0.0.1-SNAPSHOT.jar"

@@ -4,8 +4,8 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "tjdudgkr0959/spring-finalprojectsample"
-        SERVER_IP = "15.164.164.100"
+        DOCKER_IMAGE = "kickspace/spring-finalprojectsample"
+        SERVER_IP = "43.203.199.96"
         APP_DIR = "~/app"
     }
 

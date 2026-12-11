@@ -1,7 +1,7 @@
 
 services:
   spring-finalprojectsample:
-    image: tjdudgkr0959/spring-finalprojectsample:latest
+    image: kickspace/spring-finalprojectsample:latest
     container_name: spring-finalprojectsample
     expose:
       - "9084"
